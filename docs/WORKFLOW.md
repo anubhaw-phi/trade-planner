@@ -1,0 +1,6 @@
+# Engineering workflow
+1. Owner describes the use case and approves product choices. ChatGPT turns it into a scoped task and reviews returned evidence. Antigravity implements locally. The repository carries context across sessions. Transfer the task and returned diff explicitly when tools lack shared repo access.
+2. Integrator assigns one owner and allowed paths per task. Record base commit, dependencies and acceptance criteria. For parallel work use distinct branches and worktrees. Never share a writable database. Integrator owns shared contracts, lockfiles and the main handover. Contract changes land first.
+3. Read relevant skills. Reproduce a failing case. Implement the smallest complete change. Run focused then full checks. Document commands, observed outputs and skipped checks. No release on failing tests.
+4. Independent reviewer checks diff, edge cases, replay leakage and evidence. Report findings by priority and location. Integrator resolves conflicts, reruns checks, merges and updates handover. Revert the task commit on regression. Restore a verified backup for incompatible database changes.
+5. At first implementation add CI for active checks on each PR. Use synthetic or minimized fixtures only. No real portfolios, credentials or user exports in logs.

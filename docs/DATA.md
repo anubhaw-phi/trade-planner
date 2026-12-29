@@ -1,0 +1,13 @@
+# Candle contract v0.1
+Choose instrument and timeframe explicitly with a remembered default and visible preview. The pasted OHLC header cannot identify a symbol. Keep NIFTY 50 spot separate from futures. Support quoted comma-separated Kite dates with GMT+0530 and tabular clipboard input, BOM, CRLF, reverse order and blanks. Map headers by name. Daily DD-MMM-YYYY and ISO offset imports use separate adapters. Reject ambiguous timestamps. Validate OHLC finite, positive, high and low enclosing open and close. Store integer hundredths and compute indicators without intermediate rounding.
+
+Key = instrument, interval, UTC start. Show IST. Preserve source, import time, source snapshot time if known, status and revisions. Use source coverage to compare versions, never file modification time. Within a batch collapse identical rows. Quarantine conflicting same-key rows without a trusted ordering. Preview counts and errors with row numbers. Apply accepted batches atomically and roll back on failure.
+
+1. New key inserts once. Unchanged values keep the row and may advance provisional status with evidence.
+2. The trailing bar is provisional unless closure is established. A later same-session bar can confirm preceding bars. Updating a provisional candle from a later snapshot replaces the entire row with audit history. Never merge extrema across versions.
+3. An older provisional row cannot replace a confirmed one. Two disagreeing confirmed rows require explicit resolution with a diff. Preserve the original. Recompute aggregates and dependent indicators from the earliest change with enough prior state. Re-importing either fixture must leave canonical values unchanged.
+4. Mark gaps within known sessions. No invented candles or filling holidays. Anchor regular sessions at 09:15 IST, distinguish special sessions and truncated final hours. Keep imported daily bars and derived session summaries distinct. Official close may differ from last 5m close. Prefer verified daily data for positional calculations and label estimates.
+5. Show snapshot timestamp, last confirmed interval, last import time and gaps. Missing history disables affected calculations. Replay filters by event time AND when a revision became available. If revision times are unknown, label replay reconstructed.
+
+## Evidence from the supplied files
+The 790-row Kite CSV and 690-row paste have 627 common keys, 626 identical and one revised. Expected union 853. The two small fixtures reproduce the ambiguity on 28 Dec 2026. The older file ends at 10:50 and the newer has a following bar. Historical 5m data from 2015–2021 has a gap before the 2026 data. Never treat this as a continuous series. Zero volume does not establish trading activity.
