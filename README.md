@@ -1,8 +1,29 @@
-# Trade | NIFTY 50 analysis workspace
-Planning kit. No running trading application yet. Open the extracted trade folder in Antigravity, including hidden .agents. Start with docs/DECISIONS.md and docs/HANDOVER.md. Run python scripts/check.py from this folder (Windows also supports py scripts/check.py with a Python launcher). This verifies the kit only. Initialize local Git with git init if this is a fresh extraction. Commit the baseline before parallel work. Keep private exports outside Git.
+# trade-planner | NIFTY 50 analysis workspace
 
-## First Antigravity prompt
-Read AGENTS.md and follow .agents/skills/start-task/SKILL.md for T01 in planning mode. Verify the kit, show the proposed file changes and tests, and identify unresolved decisions. Do not implement until the stack is agreed. After agreement implement T01 only, then use .agents/skills/review-task/SKILL.md. Return the handover with the diff and test output.
+Phase 0 planning and engineering governance repository. **No running trading application, frontend/backend scaffold, or trading algorithm exists yet.** Implementation requires explicit product owner approval.
 
-## Product loop
-Paste or upload → inspect counts and conflicts → refresh the local snapshot → inspect the nearest zones and dated evidence → read conditional scenarios → replay. No broker account needed. See docs/DATA.md, docs/STRATEGY.md and docs/ROADMAP.md.
+Open this repository in Antigravity (including hidden `.agents/`). Start with [docs/HANDOVER.md](docs/HANDOVER.md), [docs/DECISIONS.md](docs/DECISIONS.md), and [docs/ROADMAP.md](docs/ROADMAP.md).
+
+Run `python scripts/check.py` from the repository root (on Windows, `py scripts/check.py` also works) to verify planning documents, skills metadata, Ponytail integrity, and fixture evidence. Keep private exports, workbooks, and SQLite databases outside Git.
+
+## First Antigravity Prompt (After Phase 0 Approval)
+Read `AGENTS.md`, `docs/HANDOVER.md`, and `docs/ROADMAP.md`. Follow `.agents/skills/start-task/SKILL.md` for the owner-approved phase (next proposed: **Phase 1 — F01 formulas**). In planning mode return the scope, file changes, acceptance tests, and unresolved decisions before implementing.
+
+## Product Loop
+Paste or upload Kite export → inspect counts, errors, and conflicts → refresh the local snapshot → inspect nearest levels and dated evidence → read conditional scenarios (default `WAIT`). No broker account, live streaming, automatic orders, Elliott Wave, or market replay in this release.
+
+## Key Documentation
+- [docs/ROADMAP.md](docs/ROADMAP.md) — Phase 0–6 delivery sequence (supersedes earlier order)
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — modular monolith & single-source-of-truth design
+- [docs/FORMULAS.md](docs/FORMULAS.md) — formula register & workbook parity tracking
+- [docs/DATA.md](docs/DATA.md) — candle contract & overlap-safe import invariants
+- [docs/STRATEGY.md](docs/STRATEGY.md) — analysis rules & conditional scenario hypotheses
+- [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) — in-scope and out-of-scope requirements
+- [docs/UI-SPEC.md](docs/UI-SPEC.md) — dashboard layout & states
+- [docs/TESTING.md](docs/TESTING.md) — TDD, leakage checks, and verification strategy
+- [docs/AGENT-ROLES.md](docs/AGENT-ROLES.md) — roles & multi-agent coordination
+- [docs/SKILLS.md](docs/SKILLS.md) — full registry of 15 workspace skills
+- [docs/WORKFLOW.md](docs/WORKFLOW.md) — engineering workflow & approval gates
+- [docs/DECISIONS.md](docs/DECISIONS.md) — decision log (D01–D06)
+- [docs/HANDOVER.md](docs/HANDOVER.md) — current status & return format
+- [docs/CHANGELOG.md](docs/CHANGELOG.md) — planning and release history
